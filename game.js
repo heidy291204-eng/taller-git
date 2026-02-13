@@ -1,27 +1,26 @@
-let numero = Math.floor(Math.random() * 20) + 1;
+let SecretNum = Math.floor(Math.random() * 20) + 1;//linea para crear el numero al azar con su debido comando 
 
-const readline = require("readline");
+function VerifyNum() { // funcion para mandar mensajes y evaluar el  numero del usuairo y responde a el 
 
-const rl = readline.createInterface({
-  input: process.stdin,
-  output: process.stdout
-});
+    let num = document.getElementById("PlayerNumber").value; // variable numero 
+    let message = document.getElementById("message");// varianle del mensaje 
 
-console.log("Adivina un número del 1 al 20");
+    num = Number(num);
 
-rl.question("Escribe tu número: ", function(x) {
-
-  x = Number(x); // convertir a número
-
-  if (x === numero) {
-    console.log("Correcto!");
-  } else {
-    if (x < numero) {
-      console.log("Tibio");
-    } else {
-      console.log("Frío");
+    if (num == SecretNum) {//condicional para reponder a la respuesta del usuario 
+        message.innerHTML = "Got it!";
     }
-  }
+    else {
+        let diff = SecretNum - num;
 
-  rl.close();
-});
+        if (diff < 0) {
+            diff = diff * -1; 
+        }
+
+        if (diff <= 3) {
+            message.innerHTML = "Hot";
+        } else {
+            message.innerHTML = "Ice";
+        }
+    }
+}
